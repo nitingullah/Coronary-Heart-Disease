@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_pca_logistic",
+  "source_file": "proj_code_1.sas",
+  "source_blob_sha": "5b864a21344f881af95a4903bd3a408863a0d33f",
+  "source_commit": "1c78ad6469cbc58b710312585117bda07f284f4e",
+  "notes": "PROC PRINCOMP and PROC LOGISTIC (chd event=1) on all eight attributes; first 60 rows inline in place of PROC IMPORT; whole sample used instead of the random train/test split"
+}

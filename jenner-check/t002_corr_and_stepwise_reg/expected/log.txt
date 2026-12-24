@@ -1,0 +1,51 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data: first 60 rows of bigml_5a9b2947eba31d3b440003a5.csv, inline in place of PROC IMPORT */
+5          data chd1;
+6            infile datalines dsd truncover;
+7            input sbp tobacco ldl adiposity famhist :$7. typea obesity alcohol age chd;
+8            datalines;
+69         ;
+70         run;
+
+NOTE: The data set WORK.CHD1 has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data chd;
+73           set chd1;
+74         run;
+
+NOTE: There were 60 observations read from the data set WORK.CHD1.
+NOTE: The data set WORK.CHD has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         /*Checking correlation between data*/
+77
+78         proc corr data=chd;
+79         var sbp	tobacco	ldl	adiposity typea	obesity	alcohol	age	chd;
+80         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         /*Using Stepwise variable reduction */
+82
+83         proc reg data=chd;
+84         model chd=sbp tobacco ldl adiposity typea obesity alcohol age / vif selection=stepwise slstay=.05 slentry=.05;
+85         run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

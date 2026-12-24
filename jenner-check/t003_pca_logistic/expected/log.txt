@@ -1,0 +1,67 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data: first 60 rows of bigml_5a9b2947eba31d3b440003a5.csv, inline in place of PROC IMPORT */
+5          data chd1;
+6            infile datalines dsd truncover;
+7            input sbp tobacco ldl adiposity famhist :$7. typea obesity alcohol age chd;
+8            datalines;
+69         ;
+70         run;
+
+NOTE: The data set WORK.CHD1 has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         /*Using Principal component analysis*/
+73         proc princomp data=chd1 out=chd_pca;
+74         var sbp	tobacco	ldl	adiposity typea	obesity	alcohol	age	chd;
+75         run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=2.967910  Proportion=0.3298  Cumulative=0.3298
+NOTE:   Prin2: Eigenvalue=1.541007  Proportion=0.1712  Cumulative=0.5010
+NOTE:   Prin3: Eigenvalue=1.110046  Proportion=0.1233  Cumulative=0.6243
+NOTE:   Prin4: Eigenvalue=0.802620  Proportion=0.0892  Cumulative=0.7135
+NOTE:   Prin5: Eigenvalue=0.704190  Proportion=0.0782  Cumulative=0.7918
+NOTE:   Prin6: Eigenvalue=0.659194  Proportion=0.0732  Cumulative=0.8650
+NOTE:   Prin7: Eigenvalue=0.598082  Proportion=0.0665  Cumulative=0.9314
+NOTE:   Prin8: Eigenvalue=0.334192  Proportion=0.0371  Cumulative=0.9686
+NOTE:   Prin9: Eigenvalue=0.282759  Proportion=0.0314  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7      Prin8      Prin9
+NOTE:   sbp             0.383905    0.262478   -0.218442   -0.564304    0.119450    0.023275   -0.117968   -0.610733    0.125880
+NOTE:   tobacco         0.327279    0.211355    0.008807    0.731548    0.390230   -0.242459   -0.117103   -0.296458   -0.017650
+NOTE:   ldl             0.333162   -0.309761    0.037604    0.257032   -0.479846    0.553155   -0.396463   -0.150852    0.096953
+NOTE:   adiposity       0.433646   -0.348234   -0.197291   -0.104235   -0.048183   -0.222345    0.074533    0.101447   -0.757160
+NOTE:   typea           0.227191    0.196551    0.695689   -0.215491    0.359709    0.249678   -0.274570    0.269449   -0.199024
+NOTE:   obesity         0.179737   -0.582428   -0.017289   -0.027751    0.525081    0.282866    0.424057   -0.011515    0.302858
+NOTE:   alcohol         0.185271    0.474527   -0.524287    0.083913    0.111701    0.485240    0.152881    0.427948   -0.064290
+NOTE:   age             0.471856   -0.053741   -0.061831   -0.101188   -0.118552   -0.455461   -0.185903    0.490365    0.513697
+NOTE:   chd             0.324907    0.251588    0.385857    0.070577   -0.411395   -0.000032    0.704618   -0.098678    0.042444
+NOTE: Number of Observations: 60
+NOTE: Analysis based on Correlation Matrix
+NOTE: The data set WORK.CHD_PCA has 60 observations and 19 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+      
+
+76
+77         /*Logistic regression without factor and PCA*/
+78            ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+79               proc logistic data=chd1;
+80                 model chd(event="1") = sbp tobacco ldl adiposity typea obesity alcohol age;
+81                 run;
+NOTE: PROC LOGISTIC is modeling the probability that chd=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 60 observations read from the data set WORK.CHD1.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
