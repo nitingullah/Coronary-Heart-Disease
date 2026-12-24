@@ -1,0 +1,116 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data: first 60 rows of bigml_5a9b2947eba31d3b440003a5.csv, inline in place of PROC IMPORT */
+5          data chd1;
+6            infile datalines dsd truncover;
+7            input sbp tobacco ldl adiposity famhist :$7. typea obesity alcohol age chd;
+8            datalines;
+69         ;
+70         run;
+
+NOTE: The data set WORK.CHD1 has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data chd;
+73           set chd1;
+74         run;
+
+NOTE: There were 60 observations read from the data set WORK.CHD1.
+NOTE: The data set WORK.CHD has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         /*Exploring the data*/
+77
+78         proc contents data=chd1;
+79         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         /*Summary Statistics for data*/
+82
+83         proc means data=chd;
+84         run;
+NOTE: There were 60 observations read from the data set WORK.CHD.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         /*Check for Missing Values*/
+87
+88         proc format;
+89          value $missfmt ' '='Missing' other='Not Missing';
+90          value  missfmt  . ='Missing' other='Not Missing';
+91         run;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         /*Checking the number and column's with missing value */
+94
+95         proc freq data=chd1;
+96         format _CHAR_ $missfmt.; /* apply format for the duration of this PROC */
+97         tables _CHAR_ / missing missprint nocum nopercent;
+98         format _NUMERIC_ missfmt.;
+99         tables _NUMERIC_ / missing missprint nocum nopercent;
+100        run;
+NOTE: There were 60 observations read from the data set WORK.CHD1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        /*Replacing missing values by mean*/
+103
+104        proc stdize data=chd1 reponly method=mean out=Complete_data_mean;
+105        var tobacco ldl obesity alcohol;
+106        run;
+NOTE: The data set WORK.COMPLETE_DATA_MEAN has 60 observations and 10 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107
+108        /*Replacing missing values by median*/
+109
+110        proc stdize data=chd1 reponly method=median out=Complete_data_median;
+111        var tobacco ldl obesity alcohol;
+112        run;
+NOTE: The data set WORK.COMPLETE_DATA_MEDIAN has 60 observations and 10 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        /*Plotting frequency table for chd variable*/
+115
+116        Proc freq data=Complete_data_mean;
+117        table chd;
+118        run;
+NOTE: There were 60 observations read from the data set WORK.COMPLETE_DATA_MEAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

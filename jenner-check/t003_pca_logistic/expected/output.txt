@@ -1,0 +1,152 @@
+                                                   The Jenner System             16:23 Thursday, December 24, 2026     1
+
+                                                 The PRINCOMP Procedure
+
+                                                 Observations        60
+                                                 Variables            9
+
+                                                   Simple Statistics
+
+                      sbp      tobacco          ldl    adiposity        typea      obesity      alcohol          age
+
+    Mean      133.1666667  4.344666667  5.005833333  25.60000000  55.96666667  26.57216667  16.28916667  43.63333333
+    StD        18.0856406  4.424952156  2.658988779   7.40114810   8.85278213   4.55213308  23.50637002  13.77416726
+
+                                                                   chd
+
+                                                 Mean      0.466666667
+                                                 StD       0.503097749
+
+                                                   Correlation Matrix                                         
+
+                          sbp   tobacco       ldl  adiposity     typea   obesity   alcohol       age       chd
+
+          sbp          1.0000    0.2222    0.1591     0.3879    0.2587    0.0177    0.4086    0.4911    0.2838
+          tobacco      0.2222    1.0000    0.1960     0.2555    0.2174    0.0374    0.2790    0.3829    0.2899
+          ldl          0.1591    0.1960    1.0000     0.4569    0.1310    0.2833    0.0317    0.3762    0.2099
+          adiposity    0.3879    0.2555    0.4569     1.0000    0.0433    0.4444    0.0518    0.6273    0.2257
+          typea        0.2587    0.2174    0.1310     0.0433    1.0000    0.0281   -0.0255    0.2124    0.3499
+          obesity      0.0177    0.0374    0.2833     0.4444    0.0281    1.0000   -0.1555    0.1696   -0.0309
+          alcohol      0.4086    0.2790    0.0317     0.0518   -0.0255   -0.1555    1.0000    0.1381    0.1600
+          age          0.4911    0.3829    0.3762     0.6273    0.2124    0.1696    0.1381    1.0000    0.3480
+          chd          0.2838    0.2899    0.2099     0.2257    0.3499   -0.0309    0.1600    0.3480    1.0000
+
+                                     Eigenvalues of the Correlation Matrix          
+
+                                      Eigenvalue  Difference  Proportion  Cumulative
+
+                                   1  2.96791003  1.42690259      0.3298      0.3298
+                                   2  1.54100743  0.43096167      0.1712      0.5010
+                                   3  1.11004576  0.30742622      0.1233      0.6243
+                                   4  0.80261954  0.09842940      0.0892      0.7135
+                                   5  0.70419015  0.04499608      0.0782      0.7918
+                                   6  0.65919407  0.06111197      0.0732      0.8650
+                                   7  0.59808210  0.26389039      0.0665      0.9314
+                                   8  0.33419170  0.05143248      0.0371      0.9686
+                                   9  0.28275922                  0.0314      1.0000
+
+                                                     Eigenvectors                                            
+
+                        Prin1     Prin2     Prin3     Prin4     Prin5     Prin6     Prin7     Prin8     Prin9
+
+          sbp        0.383905  0.262478  -.218442  -.564304  0.119450  0.023275  -.117968  -.610733  0.125880
+          tobacco    0.327279  0.211355  0.008807  0.731548  0.390230  -.242459  -.117103  -.296458  -.017650
+          ldl        0.333162  -.309761  0.037604  0.257032  -.479846  0.553155  -.396463  -.150852  0.096953
+          adiposity  0.433646  -.348234  -.197291  -.104235  -.048183  -.222345  0.074533  0.101447  -.757160
+          typea      0.227191  0.196551  0.695689  -.215491  0.359709  0.249678  -.274570  0.269449  -.199024
+          obesity    0.179737  -.582428  -.017289  -.027751  0.525081  0.282866  0.424057  -.011515  0.302858
+          alcohol    0.185271  0.474527  -.524287  0.083913  0.111701  0.485240  0.152881  0.427948  -.064290
+          age        0.471856  -.053741  -.061831  -.101188  -.118552  -.455461  -.185903  0.490365  0.513697
+          chd        0.324907  0.251588  0.385857  0.070577  -.411395  -.000032  0.704618  -.098678  0.042444
+
+                                                   The Jenner System             16:23 Thursday, December 24, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.CHD1       
+                                      Response Variable          chd             
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value    chd  Frequency
+
+                                                     1      0         32
+                                                     2      1         28
+
+                                             Probability modeled is chd=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           84.911      83.311
+                                            SC            87.005     102.160
+                                            -2 Log L      82.911      65.311
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     17.5997      8      0.0244
+                                    Score                14.6470      8      0.0664
+                                    Wald                 10.9992      8      0.2017
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1   -5.4993    4.0208      1.8706      0.1714
+                              sbp            1  -0.00180    0.0242      0.0055      0.9407
+                              tobacco        1    0.0617    0.0753      0.6710      0.4127
+                              ldl            1    0.0736    0.1315      0.3133      0.5757
+                              adiposity      1    0.0748    0.0786      0.9044      0.3416
+                              typea          1    0.0919    0.0435      4.4593      0.0347
+                              obesity        1   -0.1425    0.1298      1.2052      0.2723
+                              alcohol        1   0.00914    0.0148      0.3811      0.5370
+                              age            1    0.0329    0.0320      1.0555      0.3043
+
+
+                                                  Odds Ratio Estimates         
+
+                                                       Point      95% Wald
+                                         Effect     Estimate  Confidence Limits
+                                         ---------  --------  --------  -------
+                                         sbp           0.998     0.952    1.047
+                                         tobacco       1.064     0.918    1.233
+                                         ldl           1.076     0.832    1.393
+                                         adiposity     1.078     0.924    1.257
+                                         typea         1.096     1.007    1.194
+                                         obesity       0.867     0.672    1.118
+                                         alcohol       1.009     0.980    1.039
+                                         age           1.033     0.971    1.100
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   78.3  Somers' D  0.567
+                             Percent Discordant   21.7  Gamma      0.567
+                             Percent Tied          0.0  Tau-a      0.287
+                             Pairs                 896  c          0.783
+
